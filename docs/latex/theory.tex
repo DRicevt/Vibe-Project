@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\notes}[2]{[pg.~#1, \textquotedblleft#2\textquotedblright]}
+\title{Theoretical Model of a Motor-Driven Beam with Opposed Flange Arms}
+\author{}
+\date{}
+\begin{document}
+\begin{center}\Large\bfseries Theoretical Model of a Motor-Driven Beam\\ with Opposed Flange Arms\end{center}
+
+\section{System definition and scope}
+Figure~\ref{fig:assembly} shows the assembly in the plane of motion. The shaft drives the base of a 304 stainless steel main beam. An interior hub joins two opposed 3D-printed ASA flange arms to the beam, and each arm carries an end mass. The mounts are also 3D-printed ASA. The model uses the shaft angle as a prescribed kinematic input and treats the shaft coupling and hub as rigid. Dimensions and effective section properties are symbolic parameters.
+
+The model describes linear, undamped motion about a stationary reference orientation. Each member bends in the plane under small elastic slopes. The centerlines are taken as axially inextensible, and distributed rotary inertia is neglected. The hub and the two tip bodies may have concentrated rotary inertia. The hub and tip-body centroids are taken at their attachments. The nominal main-beam free end carries no separately modeled payload. Any hardware at that location requires a separate inertia term if its mass affects the modes of interest.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.9\linewidth,height=.43\textheight,keepaspectratio]{assembly_supplied_labeled.png}
+  \caption{Labeled top view of the experimental assembly. The axis inset shows the modeled directions. Positive shaft rotation is from \(+X\) toward \(+Y\) about \(+Z\), which points out of the page.}
+  \label{fig:assembly}
+\end{figure}
+
+\clearpage
+\section{Notation}
+All citations refer to one-based PDF pages of \emph{Notes (2).pdf}. All lengths, masses, forces and times use SI units. A dot denotes differentiation with respect to time \(t\). A prime denotes differentiation with respect to a function's spatial argument. Superscript \(\mathsf T\) denotes transpose.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.69\linewidth}@{}}
+\toprule
+Symbol & Definition \\
+\midrule
+\endhead
+\(X,Y,Z;\ \mathbf e_X,\mathbf e_Y\) & Global axes and in-plane unit vectors. The main beam lies along \(+X\) in the reference configuration. \\
+\(b,j,k\) & Member labels. \(b\) denotes the main beam, \(j=1,2\) denotes an arm, and \(k\) denotes any of the three members. \\
+\(x,L,a\) & Main-beam station measured from the shaft, span, and hub station, respectively, with \(0<a<L\). \\
+\(s_j,\ell_j,\tau_j\) & Arm station measured outward from the hub, arm span, and direction sign, with \(\tau_1=+1\) and \(\tau_2=-1\). \\
+\(\rho_k,A_k,E_k,I_k\) & Effective density, section area, Young's modulus in the member's longitudinal direction, and section second moment about the neutral bending axis. \\
+\(\rho_k A_k,E_k I_k\) & Member mass per length and bending rigidity, respectively. \\
+\(m_h,J_h;\ m_j,J_j\) & Hub and arm-end body masses and centroidal mass moments of inertia about axes parallel to \(Z\). A point tip mass has \(J_j=0\). \\
+\(\theta,\Theta,\omega,f\) & Shaft angle, its harmonic amplitude, excitation angular frequency, and excitation frequency in hertz. \\
+\(N_k,N,\mathbf q_k,\mathbf q\) & Assumed-mode order per member, total order, member coordinates, and stacked generalized coordinates. Elastic coordinates have units of length. \\
+\(\mathbf B,\mathbf C_j\) & Main-beam and arm basis rows, padded with zeros outside the corresponding coordinate block. \\
+\(w_b,\alpha_h,v_j,\alpha_j,\mathbf u_j\) & Main-beam transverse displacement, hub rotation, arm local transverse displacement, arm-end section rotation, and arm global displacement. \\
+\(T,V,\mathcal L\) & Kinetic energy, elastic strain energy (also written \(U\) in the beam notes), and Lagrangian. \\
+\(\boldsymbol{\zeta},\mathbf F,\boldsymbol{\Gamma}\) & Modal coordinates, generalized force vector, and its mass-normalized modal projection. \\
+\(M,K,\mathbf g,J_\theta\) & Elastic mass matrix, stiffness matrix, shaft inertial coupling vector, and scalar structural inertia associated with prescribed shaft motion. \\
+\(\omega_n,f_n,\mathbf u_n^{\mathrm{mn}}\) & Natural angular frequency, natural frequency in hertz, and generalized eigenvector for assembly mode \(n\), with \(\mathrm{mn}\) denoting mass normalization. \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Compatible displacement fields}
+The assumed displacement is \(w(x,t)=\sum_{i=1}^{N}\phi_i(x)q_i(t)\), where \(\phi_i\) is an admissible function and \(q_i\) its generalized coordinate \notes{111}{Approx. Displacement}. The assumed-mode method expands each member's elastic deflection relative to a moving root. With the column of elastic coordinates
+\begin{equation}
+ \mathbf q =
+ \begin{bmatrix}\mathbf q_b\trans&\mathbf q_1\trans&\mathbf q_2\trans\end{bmatrix}\trans,
+ \qquad N=N_b+N_1+N_2 ,
+\end{equation}
+the main-beam displacement, hub rotation and arm transverse displacements are
+\begin{align}
+ w_b(x,t)&=x\theta(t)+\mathbf B(x)\mathbf q(t),\\
+ \alpha_h(t)&=\theta(t)+\mathbf B'(a)\mathbf q(t),\\
+ v_j(s_j,t)&=s_j\alpha_h(t)+\mathbf C_j(s_j)\mathbf q(t).
+\end{align}
+An arm's outward axial direction is \(\tau_j\mathbf e_Y\), so positive local bending displacement is along \(-\tau_j\mathbf e_X\). The global arm displacement and its tip rotation are therefore
+\begin{align}
+ \mathbf u_j(s_j,t)&=w_b(a,t)\mathbf e_Y-\tau_j v_j(s_j,t)\mathbf e_X,
+ \label{eq:arm}\\
+ \alpha_j(t)&=v'_j(\ell_j,t).
+\end{align}
+The hub translation is carried along both arms. Although that common motion is axial to each arm, it has no axial strain and contributes to kinetic energy.
+
+For a member of span \(d\), let \(u\) denote its local station, let \(i\) index its basis functions, and let \(\beta_i\) denote the spatial wavenumber associated with the \(i\)th unloaded cantilever mode. The product \(\beta_i d\) is the \(i\)th positive root of the characteristic equation. The attached-beam example recommends cantilever functions \notes{114}{Approximate Solution}. The characteristic equation and a rearrangement of its dimensionless eigenfunction are \notes{93}{Char Eqn.} \notes{93}{Eigen Functions}
+\begin{align}
+ 1+\cos(\beta_i d)\cosh(\beta_i d)&=0,\qquad
+ \sigma_i=\frac{\cosh(\beta_i d)+\cos(\beta_i d)}
+                {\sinh(\beta_i d)+\sin(\beta_i d)},\\
+ \phi_i(u;d)&=\cosh(\beta_i u)-\cos(\beta_i u)
+ -\sigma_i\bigl[\sinh(\beta_i u)-\sin(\beta_i u)\bigr].
+\end{align}
+The span \(d\) is \(L\) for the main beam and \(\ell_j\) for arm \(j\). The ratio \(\sigma_i\) fixes the relative coefficient of the two clamped-end solutions. Direct substitution and differentiation give the unloaded cantilever conditions \notes{91}{B.C.\textquotesingle{}s}:
+\begin{equation}
+ \phi_i(0;d)=\phi_i'(0;d)=0,\qquad
+ \phi_i''(d;d)=\phi_i'''(d;d)=0 .
+\end{equation}
+The zero root values and slopes guarantee that the assembled kinematics satisfy
+\begin{equation}
+ w_b(0,t)=0,\quad w_b'(0,t)=\theta(t),\quad
+ \mathbf u_j(0,t)=w_b(a,t)\mathbf e_Y,\quad v_j'(0,t)=\alpha_h(t).
+\end{equation}
+The free-end derivatives describe the \emph{unloaded basis}. The finite expansion accounts for concentrated attachment forces and moments through the energy terms. It does not enforce the loaded arm-tip conditions or the hub's internal force jumps pointwise.
+
+\section{Energy and reduced equations of motion}
+The two global translation components in Eq.~\eqref{eq:arm} are orthogonal. With constant \(\rho_k A_k\) and \(E_k I_k\) on each member, the energy expressions follow by applying the distributed beam and rigid-body energies \notes{87}{Strain Energy} \notes{88}{Kinetic} \notes{68}{Inertial Body}:
+\begin{align}
+ 2T={}&\int_0^L\rho_b A_b\dot w_b^{\,2}\,\dd x
+       +m_h\dot w_b(a,t)^2+J_h\dot\alpha_h^{\,2} \notag\\
+ &+\sum_{j=1}^{2}\left\{
+   \int_0^{\ell_j}\rho_j A_j\left[\dot w_b(a,t)^2+\dot v_j^{\,2}\right]\dd s_j
+   +m_j\left[\dot w_b(a,t)^2+\dot v_j(\ell_j,t)^2\right]
+   +J_j\dot\alpha_j^{\,2}\right\},\\
+ 2V={}&\int_0^L E_b I_b(w_b'')^2\,\dd x
+       +\sum_{j=1}^{2}\int_0^{\ell_j}E_j I_j(v_j'')^2\,\dd s_j .
+\end{align}
+The prescribed rotation and inherited hub rotation are linear in the member stations, so their second spatial derivatives vanish. Consequently,
+\begin{equation}
+ w_b''=\mathbf B''\mathbf q,\qquad v_j''=\mathbf C_j''\mathbf q.
+\end{equation}
+
+Define the extended coordinate \(\mathbf z=[\mathbf q\trans,\theta]\trans\). The following rows multiply \(\dot{\mathbf z}\) to give the main-beam transverse velocity, common hub translation, hub angular velocity, arm transverse velocity, and arm-tip angular velocity, respectively:
+\begin{align}
+ \mathbf r_b(x)&=(\mathbf B(x),x),&
+ \mathbf r_h&=(\mathbf B(a),a),&
+ \mathbf r_\alpha&=(\mathbf B'(a),1),\\
+ \mathbf r_j(s_j)&=(s_j\mathbf B'(a)+\mathbf C_j(s_j),s_j),&
+ \mathbf r_{\alpha j}&=(\mathbf B'(a)+\mathbf C_j'(\ell_j),1).
+\end{align}
+Let \(m_c=m_h+\sum_{j=1}^{2}(\rho_j A_j\ell_j+m_j)\) be the mass carried by the common hub translation. Expanding each squared velocity as
+\begin{equation}
+ (\mathbf r\dot{\mathbf z})^2
+ =\dot{\mathbf z}\trans\mathbf r\trans\mathbf r\dot{\mathbf z}
+\end{equation}
+gives the extended mass matrix \(\mathcal M\) and the elastic stiffness matrix, by the same energy-integral procedure \notes{112}{Example Beam}:
+\begin{align}
+ \mathcal M={}&\int_0^L\rho_b A_b\mathbf r_b\trans\mathbf r_b\,\dd x
+     +m_c\mathbf r_h\trans\mathbf r_h
+     +J_h\mathbf r_\alpha\trans\mathbf r_\alpha\notag\\
+ &+\sum_{j=1}^{2}\left[
+     \int_0^{\ell_j}\rho_j A_j\mathbf r_j\trans\mathbf r_j\,\dd s_j
+     +m_j\mathbf r_j(\ell_j)\trans\mathbf r_j(\ell_j)
+     +J_j\mathbf r_{\alpha j}\trans\mathbf r_{\alpha j}\right]
+   =\begin{bmatrix}M&\mathbf g\\\mathbf g\trans&J_\theta\end{bmatrix},
+   \label{eq:mass}\\
+ K={}&\int_0^L E_b I_b(\mathbf B'')\trans\mathbf B''\,\dd x
+ +\sum_{j=1}^{2}\int_0^{\ell_j}E_j I_j(\mathbf C_j'')\trans\mathbf C_j''\,\dd s_j .
+ \label{eq:stiffness}
+\end{align}
+Here \(\mathbf r\) denotes any velocity row. The \(N\times N\) matrices \(M\) and \(K\) are symmetric, with units \(\mathrm{kg}\) and \(\mathrm{N/m}\), respectively. The vector \(\mathbf g\) has units \(\mathrm{kg\,m}\) and \(J_\theta\) has units \(\mathrm{kg\,m^2}\), taking radians to be dimensionless. The common translational and rotational velocity terms couple the elastic member coordinates through \(M\). With relative coordinates, the curvature terms contribute only to their respective stiffness blocks.
+
+The energies in reduced form are
+\begin{equation}
+ T=\tfrac12\dot{\mathbf q}\trans M\dot{\mathbf q}
+   +\dot{\mathbf q}\trans\mathbf g\dot\theta+\tfrac12 J_\theta\dot\theta^{\,2},
+ \qquad
+ V=\tfrac12\mathbf q\trans K\mathbf q .
+\end{equation}
+Take \(\mathcal L=T-V\) and vary \(\mathbf q\) while keeping the prescribed \(\theta(t)\) fixed. The Lagrange equation and discrete beam formulation give \notes{111}{Lagrange Eqn} \notes{112}{Apply Lagrange\textquotesingle{}s Eqn}
+\begin{align}
+ \frac{\partial\mathcal L}{\partial\dot{\mathbf q}}
+     &=M\dot{\mathbf q}+\mathbf g\dot\theta,&
+ \frac{\partial\mathcal L}{\partial\mathbf q}&=-K\mathbf q,\\
+ \frac{\dd}{\dd t}\left(\frac{\partial\mathcal L}{\partial\dot{\mathbf q}}\right)
+     -\frac{\partial\mathcal L}{\partial\mathbf q}&=\mathbf 0
+ \quad\Longrightarrow\quad
+ \boxed{M\ddot{\mathbf q}+K\mathbf q=-\mathbf g\ddot\theta.}
+ \label{eq:eom}
+\end{align}
+The shaft drives elastic motion through angular acceleration. The equivalent generalized forcing in the notation of the notes is \(\mathbf F(t)=-\mathbf g\ddot\theta(t)\). The notes use \(\mathbf F\) for the generalized force in the discrete equation \notes{116}{In the end}. A constant shaft angle produces no elastic loading in this linearized model.
+
+\section{Natural frequencies and assembly modes}
+With the shaft held fixed, inserting the free-vibration trial solution \(\mathbf q(t)=\mathbf u_n^{\mathrm{mn}}\cos(\omega_n t)\) into Eq.~\eqref{eq:eom} gives the generalized eigenproblem and mass normalization \notes{116}{e\textquotesingle{}val problem} \notes{116}{Mass normalize e\textquotesingle{}vecs}:
+\begin{equation}
+ (K-\lambda_n M)\mathbf u_n^{\mathrm{mn}}=\mathbf 0,\qquad \lambda_n=\omega_n^2,\qquad
+ (\mathbf u_n^{\mathrm{mn}})\trans M\mathbf u_n^{\mathrm{mn}}=1,\qquad
+ f_n=\frac{\omega_n}{2\pi}.
+\end{equation}
+Here \(\lambda_n\) is the eigenvalue for assembly mode \(n\). The physical mode shapes, denoted by \(\boldsymbol\psi_{b,n}\) on the beam and \(\boldsymbol\psi_{j,n}\) on arm \(j\), follow by reconstructing the compatible fields \notes{116}{Expansion in modal coordinates}:
+\begin{align}
+ \boldsymbol\psi_{b,n}(x)&=\left[\mathbf B(x)\mathbf u_n^{\mathrm{mn}}\right]\mathbf e_Y,\\
+ \boldsymbol\psi_{j,n}(s_j)&=\left[\mathbf B(a)\mathbf u_n^{\mathrm{mn}}\right]\mathbf e_Y
+   -\tau_j\left[(s_j\mathbf B'(a)+\mathbf C_j(s_j))\mathbf u_n^{\mathrm{mn}}\right]\mathbf e_X .
+\end{align}
+These reconstructed modes describe the assembly with the shaft fixed. The individual cantilever functions serve as a basis for that coupled eigenvalue problem.
+
+\section{Response to harmonic shaft rotation}
+For excitation frequency \(f\) and amplitude \(\Theta\), use the cosine excitation convention \notes{21}{Harmonic Excitation \& Response}:
+\begin{equation}
+ \theta(t)=\Theta\cos(\omega t),\qquad \omega=2\pi f,\qquad
+ -\mathbf g\ddot\theta=\omega^2\Theta\mathbf g\cos(\omega t).
+\end{equation}
+Away from driven resonance, let the elastic harmonic particular solution be \(\mathbf q_{\mathrm p}(t)=\widehat{\mathbf q}\cos(\omega t)\), where \(\widehat{\mathbf q}\) is its signed coefficient vector. Collecting cosine terms \notes{22}{Collect sin \& Cos Terms} gives
+\begin{equation}
+ (K-\omega^2M)\widehat{\mathbf q}=\omega^2\Theta\mathbf g .
+\end{equation}
+Choose a mass-orthonormal eigenbasis for the symmetric generalized eigenproblem. In the modal-coordinate notation of the notes \notes{116}{Expansion in modal coordinates},
+\begin{equation}
+ (\mathbf u_m^{\mathrm{mn}})\trans M\mathbf u_n^{\mathrm{mn}}=\delta_{mn},
+ \qquad
+ \mathbf q=U^{\mathrm{mn}}\boldsymbol{\zeta},
+ \qquad
+ \boldsymbol{\Gamma}=(U^{\mathrm{mn}})\trans\mathbf F .
+\end{equation}
+Here \(m\) and \(n\) index assembly modes, and the Kronecker delta \(\delta_{mn}\) equals one when \(m=n\) and zero otherwise. The columns of \(U^{\mathrm{mn}}\) are the mass-normalized eigenvectors. The vector \(\boldsymbol{\zeta}\) contains the modal coordinates, and \(\boldsymbol{\Gamma}\) contains the modal force components.
+
+Substitute the harmonic expansion
+\begin{equation}
+ \widehat{\mathbf q}=\sum_{n=1}^N\mathbf u_n^{\mathrm{mn}}\widehat{\zeta}_n,
+\end{equation}
+where \(\widehat{\zeta}_n\) is the signed modal amplitude. Premultiplying the dynamic-stiffness equation by \((\mathbf u_m^{\mathrm{mn}})\trans\) gives
+\begin{align}
+ (\omega_m^2-\omega^2)\widehat{\zeta}_m&=\omega^2\Theta\,(\mathbf u_m^{\mathrm{mn}})\trans\mathbf g ,\\
+ \widehat{\mathbf q}&=\omega^2\Theta\sum_{n=1}^{N}
+ \frac{\mathbf u_n^{\mathrm{mn}}((\mathbf u_n^{\mathrm{mn}})\trans\mathbf g)}{\omega_n^2-\omega^2}.
+\end{align}
+Terms with zero drive projection contribute zero to the forced solution, with the value taken by continuity at their natural frequencies. At a driven natural frequency the undamped model has no bounded harmonic particular solution.
+
+For a main-beam sensor at station \(x_s\) along \(Y\), denote the signed displacement coefficient by \(\widehat y_s\). For an arm sensor at station \(s_s\) on arm \(j\) with in-plane sensitive direction \(\mathbf d_s\) of unit length, denote the projected coefficient by \(\widehat u_s\). Reconstructing the physical response gives \notes{54}{Now back to Physical space}:
+\begin{align}
+ \widehat y_s &=
+   x_s\Theta+\mathbf B(x_s)\widehat{\mathbf q},\\
+ \widehat u_s &=\mathbf d_s\cdot\left\{
+    [a\Theta+\mathbf B(a)\widehat{\mathbf q}]\mathbf e_Y
+    -\tau_j[s_s\Theta+(s_s\mathbf B'(a)+\mathbf C_j(s_s))
+      \widehat{\mathbf q}]\mathbf e_X
+   \right\}.
+\end{align}
+These expressions include the rigid motion of the driven assembly. For either sensor, write its signed coefficient as \(\widehat d_s\). The displacement amplitude is \(\lvert\widehat d_s\rvert\), the signed displacement per radian is \(\widehat d_s/\Theta\) for \(\Theta\ne0\), and the signed acceleration coefficient is \(-\omega^2\widehat d_s\). A resonant contribution requires both modal drive participation and a nonzero projection into the measured response. In particular, the symmetry of identical arms can leave an assembly mode unexcited despite its presence in the natural frequency spectrum.
+
+\clearpage
+\appendix
+\section{Three configurations for experimental comparison}
+
+Table~\ref{tab:test-points} selects three configurations from the theoretical sweep. In each test the hub is rigidly locked at distance \(a\) from the motor shaft axis. Both flanges have the same flexible span \(\ell\), measured from the flange connection to the near edge of the end mass. Each end mass is \(5.3\,\mathrm{g}\) with a diameter of \(10\,\mathrm{mm}\).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+Test & \(\ell\) (mm) & \(a\) (mm) & \(f_1\) (Hz) & \(f_2\) (Hz) & \(f_3\) (Hz) & \(f_4\) (Hz) & \(f_5\) (Hz) \\
+\midrule
+A & 100 & 250 & 3.918 & 3.924 & 30.844 & 79.037 & 79.057 \\
+B & 100 & 100 & 3.922 & 3.924 & 39.561 & 79.057 & 79.062 \\
+C & 150 & 100 & 2.169 & 2.169 & 38.633 & 38.995 & 39.884 \\
+\bottomrule
+\end{tabular}
+\caption{Nominal natural frequencies in ascending order within each test.}
+\label{tab:test-points}
+\end{table}
+
+\textbf{A to B isolates hub position.} Keep the flanges at \(100\,\mathrm{mm}\) and move the hub from \(250\) to \(100\,\mathrm{mm}\). The mode with predominantly main-beam motion remains mode 3 and rises from about \(30.8\) to \(39.6\,\mathrm{Hz}\). The first flange-dominated pair stays near \(3.9\,\mathrm{Hz}\).
+
+\textbf{B to C isolates flange length.} Keep the hub at \(100\,\mathrm{mm}\) and extend both flanges to \(150\,\mathrm{mm}\). The first pair drops to about \(2.2\,\mathrm{Hz}\). Modes 3 through 5 cluster between \(38.6\) and \(39.9\,\mathrm{Hz}\). Modes 3 and 5 both show coupled main-beam and flange motion in test C.
+
+\textbf{Material inputs.} The model uses a density of \(1130\,\mathrm{kg/m^3}\) and an X--Y flexural modulus of \(3.206\,\mathrm{GPa}\) for the printed arms, from the Polymaker PolyLite ASA technical data sheet, v5.4. For the \(5\,\mathrm{mm}\) 304 stainless steel main beam, the model uses a nominal density of \(7900\,\mathrm{kg/m^3}\) and Young's modulus of \(200\,\mathrm{GPa}\). McMaster-Carr lists a comparable 5 mm 304 stainless steel rod, part 1272T35.{\renewcommand{\thefootnote}{*}\footnote{McMaster-Carr is a comparison reference. The test rod was sourced elsewhere.}}
+
+The model uses CAD geometry and 12 assumed cantilever functions per member. Each flange mass is represented as a rigid disk with its centroid \(e=5\,\mathrm{mm}\) beyond the flexible end. Its local transverse centroid displacement is \(v_j(\ell,t)+e\alpha_j(t)\), and its centroidal inertia is \(m_j e^2/2\).
+
+\clearpage
+\subsection{Mode shapes at the selected configurations}
+Blue curves show the mass-normalized mode shapes using a common display multiplier. Dashed gray curves show the undeformed assembly, and orange markers show mass centers.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{test_point_a.pdf}
+  \caption{Test A with a \(100\,\mathrm{mm}\) flange span and a \(250\,\mathrm{mm}\) shaft-to-hub distance.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{test_point_b.pdf}
+  \caption{Test B with a \(100\,\mathrm{mm}\) flange span and a \(100\,\mathrm{mm}\) shaft-to-hub distance.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{test_point_c.pdf}
+  \caption{Test C with a \(150\,\mathrm{mm}\) flange span and a \(100\,\mathrm{mm}\) shaft-to-hub distance.}
+\end{figure}
+\section*{References}
+\begin{itemize}
+  \item \href{https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/abs-asa/polymaker-tm-asa}{\underline{Polymaker PolyLite ASA technical data sheet, v5.4}}
+  \item \href{https://www.mcmaster.com/products/stainless-steel/specifications-met~en-standard/}{\underline{McMaster-Carr 5 mm 304 stainless steel rod, part 1272T35}}
+\end{itemize}
+\end{document}

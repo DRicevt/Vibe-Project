@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+theory-output/
+hardware-data/

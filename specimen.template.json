@@ -1,0 +1,9 @@
+{
+  "specimen": "uniform_rectangular_cantilever",
+  "length_m": null,
+  "width_m": null,
+  "thickness_m": null,
+  "density_kg_m3": null,
+  "youngs_modulus_pa": null,
+  "response": null
+}
