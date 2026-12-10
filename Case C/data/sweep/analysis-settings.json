@@ -1,0 +1,69 @@
+{
+  "flange_mm": 125,
+  "hub_mm": 100,
+  "stationary_reference": "reference.png",
+  "landmarks_px": {
+    "shaft_center": [
+      589,
+      568
+    ],
+    "locked_hub": [
+      853,
+      563
+    ],
+    "free_beam_end": [
+      1408,
+      546
+    ]
+  },
+  "tip_centers_px": [
+    [
+      841,
+      96
+    ],
+    [
+      919,
+      1037
+    ]
+  ],
+  "shaft_stripe_radius_mm": 32.3,
+  "stripe_radius_source": "Same shaft ring as Cases A and B.",
+  "shaft_tracker": "spokes",
+  "transverse_search_px": 30,
+  "phases_per_visit": 12,
+  "phase_dwell_seconds": 0.85,
+  "phase_retry_seconds": 3.5,
+  "requested_flash_width_ms": 1,
+  "camera_resolution_px": [
+    1920,
+    1080
+  ],
+  "search_bands_hz": {
+    "1": [
+      2.41,
+      3.25
+    ],
+    "2": [
+      2.78,
+      2.91
+    ],
+    "3": [
+      33.59,
+      45.46
+    ],
+    "4": [
+      53.86,
+      53.875
+    ],
+    "5": [
+      53.88,
+      53.899
+    ]
+  },
+  "shaft_window_px": [
+    599,
+    663,
+    26
+  ],
+  "shaft_command_deg_peak": 0.1125
+}

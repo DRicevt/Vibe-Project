@@ -16,7 +16,7 @@
 \section{System definition and scope}
 Figure~\ref{fig:assembly} shows the assembly in the plane of motion. The shaft drives the base of a 304 stainless steel main beam. An interior hub joins two opposed 3D-printed ASA flange arms to the beam, and each arm carries an end mass. The mounts are also 3D-printed ASA. The model uses the shaft angle as a prescribed kinematic input and treats the shaft coupling and hub as rigid. Dimensions and effective section properties are symbolic parameters.
 
-The model describes linear, undamped motion about a stationary reference orientation. Each member bends in the plane under small elastic slopes. The centerlines are taken as axially inextensible, and distributed rotary inertia is neglected. The hub and the two tip bodies may have concentrated rotary inertia. The hub and tip-body centroids are taken at their attachments. The nominal main-beam free end carries no separately modeled payload. Any hardware at that location requires a separate inertia term if its mass affects the modes of interest.
+The model describes linear, undamped motion about a stationary reference orientation. Each member bends in the plane under small elastic slopes. The centerlines are taken as axially inextensible, and distributed rotary inertia is neglected. The hub and the two tip bodies may have concentrated rotary inertia. The hub centroid is at its attachment. A tip-body centroid may lie a distance \(e_j\) outward from the flexible tip. The nominal main-beam free end carries no separately modeled payload. Any hardware at that location requires a separate inertia term if its mass affects the modes of interest.
 
 \begin{figure}[H]
   \centering
@@ -40,7 +40,7 @@ Symbol & Definition \\
 \(s_j,\ell_j,\tau_j\) & Arm station measured outward from the hub, arm span, and direction sign, with \(\tau_1=+1\) and \(\tau_2=-1\). \\
 \(\rho_k,A_k,E_k,I_k\) & Effective density, section area, Young's modulus in the member's longitudinal direction, and section second moment about the neutral bending axis. \\
 \(\rho_k A_k,E_k I_k\) & Member mass per length and bending rigidity, respectively. \\
-\(m_h,J_h;\ m_j,J_j\) & Hub and arm-end body masses and centroidal mass moments of inertia about axes parallel to \(Z\). A point tip mass has \(J_j=0\). \\
+\(m_h,J_h;\ m_j,J_j;\ e_j\) & Hub and arm-end body masses and centroidal inertias about \(Z\), and the arm-end centroid offset from the flexible tip. A point tip mass has \(J_j=0\). \\
 \(\theta,\Theta,\omega,f\) & Shaft angle, its harmonic amplitude, excitation angular frequency, and excitation frequency in hertz. \\
 \(N_k,N,\mathbf q_k,\mathbf q\) & Assumed-mode order per member, total order, member coordinates, and stacked generalized coordinates. Elastic coordinates have units of length. \\
 \(\mathbf B,\mathbf C_j\) & Main-beam and arm basis rows, padded with zeros outside the corresponding coordinate block. \\
@@ -70,9 +70,10 @@ An arm's outward axial direction is \(\tau_j\mathbf e_Y\), so positive local ben
 \begin{align}
  \mathbf u_j(s_j,t)&=w_b(a,t)\mathbf e_Y-\tau_j v_j(s_j,t)\mathbf e_X,
  \label{eq:arm}\\
- \alpha_j(t)&=v'_j(\ell_j,t).
+ \alpha_j(t)&=v'_j(\ell_j,t),\\
+ v_{c,j}(t)&=v_j(\ell_j,t)+e_j\alpha_j(t).
 \end{align}
-The hub translation is carried along both arms. Although that common motion is axial to each arm, it has no axial strain and contributes to kinetic energy.
+The quantity \(v_{c,j}\) is the local transverse displacement of the tip-body centroid. The hub translation is carried along both arms. Although that common motion is axial to each arm, it has no axial strain and contributes to kinetic energy.
 
 For a member of span \(d\), let \(u\) denote its local station, let \(i\) index its basis functions, and let \(\beta_i\) denote the spatial wavenumber associated with the \(i\)th unloaded cantilever mode. The product \(\beta_i d\) is the \(i\)th positive root of the characteristic equation. The attached-beam example recommends cantilever functions \notes{114}{Approximate Solution}. The characteristic equation and a rearrangement of its dimensionless eigenfunction are \notes{93}{Char Eqn.} \notes{93}{Eigen Functions}
 \begin{align}
@@ -92,7 +93,7 @@ The zero root values and slopes guarantee that the assembled kinematics satisfy
  w_b(0,t)=0,\quad w_b'(0,t)=\theta(t),\quad
  \mathbf u_j(0,t)=w_b(a,t)\mathbf e_Y,\quad v_j'(0,t)=\alpha_h(t).
 \end{equation}
-The free-end derivatives describe the \emph{unloaded basis}. The finite expansion accounts for concentrated attachment forces and moments through the energy terms. It does not enforce the loaded arm-tip conditions or the hub's internal force jumps pointwise.
+The free-end derivatives describe the \emph{unloaded basis}. The finite expansion accounts for concentrated attachment forces and moments through the energy terms. It does not enforce the loaded arm-tip conditions or the hub's internal force jumps pointwise. To resolve the higher flange modes, the numerical arm basis replaces its last two unloaded functions with \((s_j/\ell_j)^2\) and \((s_j/\ell_j)^3\) when there is tip rotary inertia or a centroid offset. These functions satisfy the clamped-root conditions and permit independent tip curvature and shear. The main beam uses two analogous functions that start at the hub, allowing curvature and shear jumps there while preserving continuity of displacement and slope. Integration is split at the hub. A weighted QR factorization conditions the enriched basis without changing its span.
 
 \section{Energy and reduced equations of motion}
 The two global translation components in Eq.~\eqref{eq:arm} are orthogonal. With constant \(\rho_k A_k\) and \(E_k I_k\) on each member, the energy expressions follow by applying the distributed beam and rigid-body energies \notes{87}{Strain Energy} \notes{88}{Kinetic} \notes{68}{Inertial Body}:
@@ -101,7 +102,7 @@ The two global translation components in Eq.~\eqref{eq:arm} are orthogonal. With
        +m_h\dot w_b(a,t)^2+J_h\dot\alpha_h^{\,2} \notag\\
  &+\sum_{j=1}^{2}\left\{
    \int_0^{\ell_j}\rho_j A_j\left[\dot w_b(a,t)^2+\dot v_j^{\,2}\right]\dd s_j
-   +m_j\left[\dot w_b(a,t)^2+\dot v_j(\ell_j,t)^2\right]
+   +m_j\left[\dot w_b(a,t)^2+\dot v_{c,j}(t)^2\right]
    +J_j\dot\alpha_j^{\,2}\right\},\\
  2V={}&\int_0^L E_b I_b(w_b'')^2\,\dd x
        +\sum_{j=1}^{2}\int_0^{\ell_j}E_j I_j(v_j'')^2\,\dd s_j .
@@ -111,13 +112,14 @@ The prescribed rotation and inherited hub rotation are linear in the member stat
  w_b''=\mathbf B''\mathbf q,\qquad v_j''=\mathbf C_j''\mathbf q.
 \end{equation}
 
-Define the extended coordinate \(\mathbf z=[\mathbf q\trans,\theta]\trans\). The following rows multiply \(\dot{\mathbf z}\) to give the main-beam transverse velocity, common hub translation, hub angular velocity, arm transverse velocity, and arm-tip angular velocity, respectively:
+Define the extended coordinate \(\mathbf z=[\mathbf q\trans,\theta]\trans\). The following rows multiply \(\dot{\mathbf z}\) to give the main-beam transverse velocity, common hub translation, hub angular velocity, arm transverse velocity, arm-tip angular velocity, and centroid transverse velocity, respectively:
 \begin{align}
  \mathbf r_b(x)&=(\mathbf B(x),x),&
  \mathbf r_h&=(\mathbf B(a),a),&
  \mathbf r_\alpha&=(\mathbf B'(a),1),\\
  \mathbf r_j(s_j)&=(s_j\mathbf B'(a)+\mathbf C_j(s_j),s_j),&
- \mathbf r_{\alpha j}&=(\mathbf B'(a)+\mathbf C_j'(\ell_j),1).
+ \mathbf r_{\alpha j}&=(\mathbf B'(a)+\mathbf C_j'(\ell_j),1),\\
+ \mathbf r_{c,j}&=\mathbf r_j(\ell_j)+e_j\mathbf r_{\alpha j}.
 \end{align}
 Let \(m_c=m_h+\sum_{j=1}^{2}(\rho_j A_j\ell_j+m_j)\) be the mass carried by the common hub translation. Expanding each squared velocity as
 \begin{equation}
@@ -131,7 +133,7 @@ gives the extended mass matrix \(\mathcal M\) and the elastic stiffness matrix, 
      +J_h\mathbf r_\alpha\trans\mathbf r_\alpha\notag\\
  &+\sum_{j=1}^{2}\left[
      \int_0^{\ell_j}\rho_j A_j\mathbf r_j\trans\mathbf r_j\,\dd s_j
-     +m_j\mathbf r_j(\ell_j)\trans\mathbf r_j(\ell_j)
+     +m_j\mathbf r_{c,j}\trans\mathbf r_{c,j}
      +J_j\mathbf r_{\alpha j}\trans\mathbf r_{\alpha j}\right]
    =\begin{bmatrix}M&\mathbf g\\\mathbf g\trans&J_\theta\end{bmatrix},
    \label{eq:mass}\\
@@ -218,7 +220,19 @@ For a main-beam sensor at station \(x_s\) along \(Y\), denote the signed displac
       \widehat{\mathbf q}]\mathbf e_X
    \right\}.
 \end{align}
-These expressions include the rigid motion of the driven assembly. For either sensor, write its signed coefficient as \(\widehat d_s\). The displacement amplitude is \(\lvert\widehat d_s\rvert\), the signed displacement per radian is \(\widehat d_s/\Theta\) for \(\Theta\ne0\), and the signed acceleration coefficient is \(-\omega^2\widehat d_s\). A resonant contribution requires both modal drive participation and a nonzero projection into the measured response. In particular, the symmetry of identical arms can leave an assembly mode unexcited despite its presence in the natural frequency spectrum.
+For a sensor at the tip-body centroid, replace \(s_s\) in the local transverse term by \(\ell_j+e_j\) and replace \(\mathbf C_j(s_s)\) by \(\mathbf C_j(\ell_j)+e_j\mathbf C_j'(\ell_j)\). These expressions include the rigid motion of the driven assembly. For either sensor, write its signed coefficient as \(\widehat d_s\). The displacement amplitude is \(\lvert\widehat d_s\rvert\), the signed displacement per radian is \(\widehat d_s/\Theta\) for \(\Theta\ne0\), and the signed acceleration coefficient is \(-\omega^2\widehat d_s\). A resonant contribution requires both modal drive participation and a nonzero projection into the measured response. In particular, the symmetry of identical arms can leave an assembly mode unexcited despite its presence in the natural frequency spectrum.
+
+\textbf{Direct boundary-condition check for Case B.} On each uniform span the harmonic transverse displacement \(w\) satisfies \(EIw''''=\rho A\omega^2w\). Write the bending moment and shear variables as \(P=EIw''\) and \(S=EIw'''\). At an arm's loaded end, the same tip-body inertia used in the energy equations gives
+\begin{align}
+ P_j(\ell_j)&=\omega^2\bigl[m_j e_j v_{c,j}+J_j v_j'(\ell_j)\bigr],&
+ S_j(\ell_j)&=-\omega^2m_jv_{c,j}.
+\end{align}
+For opposite local arm motion the root moments cancel and the main beam remains stationary. The loaded-tip conditions give a two-by-two determinant for one clamped arm. For equal local motion each arm's root rotation follows the beam slope at the hub. With \(+\) and \(-\) indicating the beam sides just after and before the hub, the jump conditions are
+\begin{align}
+ P_b^+ -P_b^- &=-2P_j(0)-\omega^2J_h w_b'(a),&
+ S_b^+ -S_b^- &=\omega^2m_c w_b(a).
+\end{align}
+Propagating the uniform-span solution through those conditions leaves four unknown root reactions and four end conditions. The two determinants can be solved by scalar root finding. The script \texttt{check\_loaded\_modes.py} implements this check directly from the beam equations.
 
 \clearpage
 \appendix
@@ -233,9 +247,9 @@ Table~\ref{tab:test-points} selects three configurations from the theoretical sw
 \toprule
 Test & \(\ell\) (mm) & \(a\) (mm) & \(f_1\) (Hz) & \(f_2\) (Hz) & \(f_3\) (Hz) & \(f_4\) (Hz) & \(f_5\) (Hz) \\
 \midrule
-A & 100 & 250 & 3.918 & 3.924 & 30.844 & 79.037 & 79.057 \\
-B & 100 & 100 & 3.922 & 3.924 & 39.561 & 79.057 & 79.062 \\
-C & 150 & 100 & 2.169 & 2.169 & 38.633 & 38.995 & 39.884 \\
+A & 100 & 250 & 3.917 & 3.923 & 30.844 & 78.351 & 78.371 \\
+B & 100 & 100 & 3.921 & 3.923 & 39.561 & 78.371 & 78.375 \\
+C & 150 & 100 & 2.168 & 2.169 & 38.562 & 38.895 & 39.855 \\
 \bottomrule
 \end{tabular}
 \caption{Nominal natural frequencies in ascending order within each test.}
@@ -248,7 +262,9 @@ C & 150 & 100 & 2.169 & 2.169 & 38.633 & 38.995 & 39.884 \\
 
 \textbf{Material inputs.} The model uses a density of \(1130\,\mathrm{kg/m^3}\) and an X--Y flexural modulus of \(3.206\,\mathrm{GPa}\) for the printed arms, from the Polymaker PolyLite ASA technical data sheet, v5.4. For the \(5\,\mathrm{mm}\) 304 stainless steel main beam, the model uses a nominal density of \(7900\,\mathrm{kg/m^3}\) and Young's modulus of \(200\,\mathrm{GPa}\). McMaster-Carr lists a comparable 5 mm 304 stainless steel rod, part 1272T35.{\renewcommand{\thefootnote}{*}\footnote{McMaster-Carr is a comparison reference. The test rod was sourced elsewhere.}}
 
-The model uses CAD geometry and 12 assumed cantilever functions per member. Each flange mass is represented as a rigid disk with its centroid \(e=5\,\mathrm{mm}\) beyond the flexible end. Its local transverse centroid displacement is \(v_j(\ell,t)+e\alpha_j(t)\), and its centroidal inertia is \(m_j e^2/2\).
+The model uses CAD geometry and 12 functions per member, including two polynomial functions in each loaded arm and two piecewise polynomial functions at the hub. Each flange mass is represented as a rigid disk with its centroid \(e=5\,\mathrm{mm}\) beyond the flexible end. Its local transverse centroid displacement is \(v_j(\ell,t)+e\alpha_j(t)\), and its centroidal inertia is \(m_j e^2/2\).
+
+\textbf{Case B convergence and shaft excitation.} The previous unloaded-only basis predicted \(79.057\) and \(79.062\,\mathrm{Hz}\) for Modes 4 and 5. The direct boundary conditions give \(78.370948\) and \(78.374727\,\mathrm{Hz}\). All five enriched assumed-mode frequencies agree with the direct solution within \(0.00002\,\mathrm{Hz}\). Mode 4 has zero shaft-drive projection by symmetry. Mode 5 has a relative projection of about \(0.0057\), compared with \(0.940\) for Mode 3. Increasing the mass and inertia of just one tip body by one percent in the nominal model widens the split to about \(0.09\,\mathrm{Hz}\) and couples both shapes weakly to the shaft. A transverse force applied to one flange would avoid cancellation between the arms.
 
 \clearpage
 \subsection{Mode shapes at the selected configurations}

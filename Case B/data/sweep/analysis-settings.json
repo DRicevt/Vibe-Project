@@ -1,0 +1,51 @@
+{
+  "stationary_reference": "reference.png",
+  "landmarks_px": {
+    "shaft_center": [
+      480.5,
+      545.5
+    ],
+    "locked_hub": [
+      857,
+      517
+    ],
+    "free_beam_end": [
+      1514,
+      472
+    ]
+  },
+  "shaft_stripe_radius_mm": 32.3,
+  "shaft_tracker": "spokes",
+  "transverse_search_px": 65,
+  "phases_per_visit": 12,
+  "phase_dwell_seconds": 0.85,
+  "phase_retry_seconds": 2,
+  "requested_flash_width_ms": 0.8,
+  "camera_resolution_px": [
+    1920,
+    1080
+  ],
+  "search_bands_hz": {
+    "1": [
+      2.74,
+      3.36
+    ],
+    "2": [
+      2.96,
+      3.12
+    ],
+    "3": [
+      8.79,
+      11.26
+    ],
+    "4": [
+      78.368,
+      78.372
+    ],
+    "5": [
+      78.374,
+      78.378
+    ]
+  },
+  "plot": "plots/modes-1-5-displacement-comparison.png"
+}

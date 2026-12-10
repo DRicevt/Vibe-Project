@@ -1,0 +1,35 @@
+{
+  "case": "A",
+  "flange_mm": 100,
+  "hub_mm": 250,
+  "requested_hz": [
+    77.98,
+    78.22,
+    78.351,
+    78.371,
+    78.5,
+    78.72,
+    78.351,
+    78.371
+  ],
+  "command_deg": 2.4,
+  "requested_visit_amplitudes_deg": null,
+  "camera": 0,
+  "port": "/dev/cu.usbmodem1101",
+  "blue_tips": [
+    [
+      1460,
+      88
+    ],
+    [
+      1400,
+      880
+    ]
+  ],
+  "blue_tip_radius": 160,
+  "shaft_window": [
+    465,
+    417,
+    78
+  ]
+}

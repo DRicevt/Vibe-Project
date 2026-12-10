@@ -1,0 +1,42 @@
+{
+  "stationary_reference": "reference.png",
+  "landmarks_px": {
+    "shaft_center": [
+      464,
+      548
+    ],
+    "locked_hub": [
+      1412,
+      529
+    ],
+    "free_beam_end": [
+      1576,
+      524
+    ]
+  },
+  "landmark_source": "Estimated from the Case A stationary reference.",
+  "shaft_stripe_radius_mm": 32.3,
+  "stripe_radius_source": "Reused from Case B for the same shaft ring.",
+  "shaft_tracker": "spokes",
+  "transverse_search_px": 65,
+  "phases_per_visit": 12,
+  "phase_dwell_seconds": 0.85,
+  "phase_retry_seconds": 2,
+  "requested_flash_width_ms": 0.8,
+  "camera_resolution_px": [
+    1920,
+    1080
+  ],
+  "search_bands_hz": {
+    "4": [
+      78.345,
+      78.357
+    ],
+    "5": [
+      78.365,
+      78.377
+    ]
+  },
+  "plot": "plots/modes-1-5-displacement-comparison.png",
+  "capture_notes": "All 12 phases saved at all eight visits. No usable shaft fits with either spoke or blue-stripe tracking."
+}

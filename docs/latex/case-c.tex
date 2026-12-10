@@ -1,0 +1,47 @@
+\subsection{Case C with a 100 mm hub station and 125 mm flanges}
+The Case C sweep captured 299 of 300 requested phase images, compared with 291 in the initial pass. Shaft-spoke registration accepted 282 frames, up from 274. Table~\ref{tab:case-c} gives the fixed-shaft model frequencies for the 125 mm flanges and the selected visits. Figure~\ref{fig:case-c} shows the displacement profiles for the main beam and both flanges.
+
+\begin{table}[htbp]
+\caption{Selected shape comparisons for Case C.}
+\label{tab:case-c}
+\centering
+\begin{tabular}{@{}crrrcr@{}}
+\toprule
+Mode & Model \(f_n\) (Hz) & Selected drive (Hz) & MAC & Visit ID & Shaft peak (deg) \\
+\midrule
+1 & 2.835 & 2.570 & 0.8939 & \texttt{f001} & 0.091 \\
+2 & 2.836 & 2.790 & 0.2997 & \texttt{f003} & 0.118 \\
+3 & 39.521 & 45.450 & 0.9540 & \texttt{f016} & 0.059 \\
+4 & 53.865 & 53.865 & 0.0035 & \texttt{f023} & 0.082 \\
+5 & 53.889 & 53.888 & 0.1164 & \texttt{f020} & 0.073 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Flange-dominated modes}
+Mode 1 reached a MAC of 0.894 at 2.570 Hz, below the predicted 2.835 Hz. Mode 2 gave a weaker match of 0.300 at 2.790 Hz. The model places the pair approximately 0.0014 Hz apart, and the recorded response leaves the two resonances unresolved.
+
+\subsubsection{Main-beam-dominated mode}
+Mode 3 gave a MAC of 0.954 at 45.450 Hz. The fitted theory follows the measured main-beam displacement at the resolved stations. The selected drive is above the predicted 39.521 Hz and identifies the strongest eligible shape match in the sampled band.
+
+\subsubsection{High-frequency pair}
+Modes 4 and 5 gave weak shape agreement at drive frequencies near the model predictions. The flange tips were close to the enclosure walls, so the command was held at \(0.1125^\circ\) peak throughout the sweep. At the selected upper-band visits the measured shaft amplitudes were approximately \(0.08^\circ\) and \(0.07^\circ\), respectively. The small input and weak modeled coupling likely limited the visible bending response, and partial illumination from the rolling shutter reduced the number of usable images.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{case-c-comparison.png}
+\caption{Case C measured displacement and fitted theory at the selected visits. Columns show the main beam and both flanges. Each row compares one predicted mode with its selected visit.}
+\label{fig:case-c}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Measured frequency response}
+Figure~\ref{fig:case-c-gain} shows the projected gain and phase for Modes 1--3. Mode 1 gain was highest near 2.835 Hz, while Mode 2 had a smaller gain and a weaker spatial match. Mode 3 gain varied modestly across the retained visits. These observations leave the experimental natural frequencies unresolved.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{case-c-gain.pdf}
+\caption{Case C modal gain and phase for Modes 1--3 in their respective shape-search bands. Each marker represents a sweep visit with a shaft-fit RMS residual smaller than its measured shaft amplitude. Gain is normalized by measured shaft motion. The gain panels use different vertical scales. Phase follows the modeled eigenvector sign convention.}
+\label{fig:case-c-gain}
+\end{figure}
+\FloatBarrier

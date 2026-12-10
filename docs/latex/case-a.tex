@@ -1,0 +1,47 @@
+\subsection{Case A with a 250 mm hub station and 100 mm flanges}
+Table~\ref{tab:case-a} gives the model frequencies, selected drive frequencies, shape agreement, and measured shaft motion. For Modes 1--3 the selected visits are the highest-MAC visits in their search bands. For Modes 4 and 5 the table uses the short \(0.45^\circ\) peak-command runs, which captured all 12 phases at both target frequencies. Visit IDs restart in each upper-band run. Figure~\ref{fig:case-a} shows the corresponding displacement profiles for the main beam and both flanges.
+
+\begin{table}[htbp]
+\caption{Selected shape comparisons for Case A.}
+\label{tab:case-a}
+\centering
+\begin{tabular}{@{}crrrcr@{}}
+\toprule
+Mode & Model \(f_n\) (Hz) & Selected drive (Hz) & MAC & Visit ID & Shaft peak (deg) \\
+\midrule
+1 & 3.917 & 3.360 & 0.9786 & \texttt{f000} & 0.916 \\
+2 & 3.923 & 3.917 & 0.0064 & \texttt{f009} & 0.940 \\
+3 & 30.844 & 35.471 & 0.9705 & \texttt{f016} & 0.506 \\
+4 & 78.351 & 78.351 & 0.1040 & \texttt{f000} & 0.131 \\
+5 & 78.371 & 78.370 & 0.0482 & \texttt{f000} & 0.117 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Flange-dominated modes}
+Mode 1 gave a MAC of 0.979 at 3.360 Hz, below the predicted 3.917 Hz. The Mode 2 comparison at 3.917 Hz gave a MAC of 0.006. The measured flange motion near the predicted pair therefore gives strong evidence for the Mode 1 shape and little evidence for the Mode 2 shape.
+
+\subsubsection{Main-beam-dominated mode}
+Mode 3 gave a MAC of 0.971 at 35.471 Hz, above the predicted 30.844 Hz. The measured main-beam displacement follows the fitted theory at the resolved stations. The selected frequency represents the strongest shape match in the sampled band.
+
+\subsubsection{High-frequency pair}
+At approximately 78 Hz, the initial \(2.4^\circ\) peak command produced substantial shaft-position drift, consistent with missed motor steps and sufficient to disrupt optical tracking. The shorter \(0.45^\circ\) runs recovered measurable shaft motion, but the model predicts weak coupling from shaft rotation to Modes 4 and 5, so their bending response likely remained small relative to other motion and tracking uncertainty.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{case-a-comparison.png}
+\caption{Case A measured displacement and fitted theory at the selected visits. Columns show the main beam and both flanges. Rows show the three sweep comparisons and the two short upper-band runs.}
+\label{fig:case-a}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Measured frequency response}
+Figure~\ref{fig:case-a-gain} shows the projected gain and phase for Modes 1--3. Mode 1 gain is largest at the lower edge of its sampled band, Mode 2 gain is small, and Mode 3 gain decreases across the sampled band. These trends leave the experimental natural frequencies unresolved.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{case-a-gain.pdf}
+\caption{Case A modal gain and phase for Modes 1--3 in their respective shape-search bands. Each marker represents one frequency visit. Gain is normalized by measured shaft motion. The gain panels use different vertical scales. Phase is shown relative to the shaft with the modeled eigenvector sign convention.}
+\label{fig:case-a-gain}
+\end{figure}
+\FloatBarrier

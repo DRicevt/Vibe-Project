@@ -1,0 +1,49 @@
+\subsection{Case B with a 100 mm hub station and 100 mm flanges}
+The Case B sweep used the geometry in Table~\ref{tab:geometries}. Table~\ref{tab:case-b} gives the fixed-shaft model frequencies and the drive frequency of the highest-MAC visit in each search band. The Visit ID identifies the recorded set of phase images for one drive setting. Repeat recordings at the same frequency have separate IDs. All five selected visits used 12 phases and 187 resolved stations. Figure~\ref{fig:case-b} shows the corresponding displacement profiles for all three members. The theoretical curves use one amplitude and phase fit across the stations of all members for each row, so the comparison preserves the relative motion between the beam and flanges.
+
+\begin{table}[htbp]
+\caption{Best shape match in each search band of the Case B sweep.}
+\label{tab:case-b}
+\centering
+\begin{tabular}{@{}crrrcr@{}}
+\toprule
+Mode & Model \(f_n\) (Hz) & Selected drive (Hz) & MAC & Visit ID & Shaft peak (deg) \\
+\midrule
+1 & 3.921 & 2.750 & 0.9500 & \texttt{f000} & 0.099 \\
+2 & 3.923 & 3.040 & 0.7682 & \texttt{f004} & 0.116 \\
+3 & 39.561 & 10.550 & 0.9608 & \texttt{f013} & 0.172 \\
+4 & 78.37095 & 78.36991 & 0.0005 & \texttt{f024} & 0.162 \\
+5 & 78.37473 & 78.37605 & 0.0792 & \texttt{f023} & 0.178 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\subsubsection{Flange-dominated modes}
+Mode 1 reached a MAC of 0.950 at 2.750 Hz. Mode 2 reached 0.768 at 3.040 Hz, consistent with a substantial modal component amid remaining motion. The predicted natural frequencies for the first pair are only about 0.0024 Hz apart. The selected visits are below both predictions, and their separation reflects where each shape scored highest within its search band. The current comparison leaves both natural frequencies unverified. Within the sampled bands, both shaft-normalized projected gains were largest at 3.012 Hz, at approximately 955 and 907 mm/rad for Modes 1 and 2. The Mode 1 shape score, by contrast, was largest at 2.750 Hz, where its gain was approximately 185 mm/rad. These differences demonstrate that selecting a displacement pattern and locating a response maximum use different evidence. The large projections onto both shapes at 3.012 Hz do not resolve two separate resonances.
+
+\subsubsection{Main-beam-dominated mode}
+Mode 3 gave the largest MAC of the five comparisons, 0.961 at 10.550 Hz. The measured displacement follows the predicted main-beam deformation at the resolved stations. Its selected drive frequency lies well below the predicted 39.561 Hz. The high MAC shows that the measured elastic displacement has a dominant component parallel to the predicted shape, even away from the predicted frequency. The visit selection for this comparison was based on spatial alignment. The five visits from 8.800 to 11.250 Hz gave projected gains of approximately 212 to 240 mm/rad. This band shows persistent shape agreement over several frequencies, and a frequency-resolved comparison around the nominal 39.561 Hz prediction remains open.
+
+\subsubsection{High-frequency pair}
+Modes 4 and 5 showed weak agreement despite drive frequencies close to their nominal predictions. Their best MAC values were 0.0005 and 0.0792. At these visits, the estimated shaft angles were 0.162 and 0.178 deg peak, respectively, compared with the requested 2.4 deg peak. The measured input and the model's weak drive participation limit the inference from these tests. The current data provide little evidence of either modeled shape under the applied shaft drive.
+The requested shaft excursion was substantially larger in this band than in the other bands, but the measured peak angles at the selected high-frequency visits were similar to that at the selected Mode 3 visit. Comparing gain per measured radian accounts for this difference in realized drive. Weak gain and weak spatial alignment together limit the evidence for either high-frequency mode.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{case-b-comparison.png}
+\caption{Case B measured displacement and fitted theory at the selected visits. Columns show the main beam and both flanges. Each row compares one predicted mode with its highest-MAC visit in the recorded band.}
+\label{fig:case-b}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Measured frequency response}
+Figure~\ref{fig:case-b-gain} shows the magnitude and phase of the Case B sweep's projected gains for the first three modes. Repeated visits at the same frequency appear at the same horizontal coordinate. The first two projections rise in the low-frequency band, with visibly different gain values at the repeated visit near 3.040 Hz. The Mode 3 gain varies much less across its five-visit band and has a comparatively steady phase once the drive reaches about 10 Hz. Together with the shape results, this supports reporting a persistent Mode 3 spatial component in that band. The available sampling does not establish separate resonances for the first pair or a resonance for Mode 3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{case-b-gain.pdf}
+\caption{Case B modal gain and phase for Modes 1--3 in their respective shape-search bands. Each marker represents one frequency visit. Gain is normalized by the measured shaft motion. The gain panels use different vertical scales. Phase is shown relative to the shaft with the modeled eigenvector sign convention.}
+\label{fig:case-b-gain}
+\end{figure}

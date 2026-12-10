@@ -1,0 +1,300 @@
+% AIAA conference template: https://www.overleaf.com/latex/templates/preparation-of-papers-for-aiaa-technical-conferences/rsssbwthkptn
+% Compile from this directory with latexmk -pdf report.tex.
+\documentclass[conf]{new-aiaa}
+\usepackage{amsmath,graphicx,booktabs,lettrine,placeins,float}
+\hypersetup{hidelinks}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\dd}{\mathrm{d}}
+\graphicspath{{figures/}{../../Case A/images/}{../../Case B/images/}{../../Case C/images/}}
+\title{Stroboscopic Verification of a Motor-Driven Beam with Opposed Flange Arms}
+\author{Devon Rice}
+% Add the course affiliation and confirm the author list before submission.
+\begin{document}
+\maketitle
+\begin{abstract}
+A motor-driven beam with two opposed, mass-loaded flange arms was modeled and tested to determine which coupled bending shapes could be observed under shaft rotation. An assumed-modes model includes hub translation and rotation, distributed stiffness and mass, and offset end-mass inertia. Phase-stepped stroboscopic imaging measures the centerline response, from which the measured rigid rotation is removed before comparison with the model eigenvectors. Case A showed strong shape agreement for Modes 1 and 3, with modal assurance criteria (MAC) of 0.979 and 0.971. In Case B, the highest MAC values in the designated bands were 0.950, 0.768, and 0.961 for Modes 1--3, with the Mode 3 match at 10.550 Hz of drive versus a predicted natural frequency of 39.561 Hz. In Case C at a peak shaft command of $0.1125^\circ$, Modes 1 and 3 gave MAC values of 0.894 and 0.954. Modes 4 and 5 showed weak agreement across all three cases. The results identify spatial patterns present in the tested sweeps. Experimental natural frequencies remain to be established.
+\end{abstract}
+
+\section{Introduction}
+\lettrine{T}{he} assembly in Fig.~\ref{fig:assembly} couples a motor-driven main beam to two opposed flange arms through an interior hub. Each flange carries an end mass. Shaft rotation moves the hub, and elastic bending of the main beam adds translation and slope at the junction. Both motions affect the arms. The resulting modes can involve primarily arm motion, primarily main-beam motion, or appreciable deformation of both. Moving the hub changes where the arms couple to the main beam, and changing arm length alters flange flexibility and inertia.
+
+This experiment asks which of the first five predicted shapes appear in the measured response to shaft rotation. Spatial agreement is evaluated by comparing the optical centerline response with the predicted eigenvectors. A resonance frequency requires a separate comparison of how the response per unit measured shaft angle varies with drive frequency. A spatial match can occur away from resonance when a single shape accounts for much of the measured motion. A mode can also be difficult to observe if shaft rotation couples weakly to it. The Case B sweep provides the first comparison at a hub station of 100 mm with two 100 mm flexible flanges.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=.295\textheight]{assembly.png}
+\caption{Labeled top view of the assembly. Positive shaft rotation is from \(+X\) toward \(+Y\) about \(+Z\), which points out of the page.}
+\label{fig:assembly}
+\end{figure}
+
+\section{Theoretical Model}
+\subsection{System and assumptions}
+The main beam is a 5 mm diameter 304 stainless steel rod with a prescribed root rotation and a free outer end. The arms and mounts are printed in ASA. The model uses a Young's modulus of 200 GPa and a density of \(7900~\mathrm{kg/m^3}\) for 304 stainless steel \cite{steel}. McMaster-Carr lists a comparable 5 mm rod \cite{mcmaster}. The model uses 3.206 GPa in flexure and \(1130~\mathrm{kg/m^3}\) for ASA \cite{asa}. The end masses are modeled as 5.3 g rigid disks of 10 mm diameter with centroids 5 mm beyond the flexible arm ends. The hub remains fixed to the beam at station \(a\) throughout a test and follows the local beam translation and slope. The model assumes the members bend slightly in the plane of motion, respond elastically in proportion to the load, and keep their length. It includes the rotary inertia of the hub and end masses and leaves out that effect along the slender members.
+
+\subsection{Compatible displacement fields}
+Following the assumed-modes method in the course notes, the assumed displacement is \(w(x,t)=\sum_{i=1}^{N}\phi_i(x)q_i(t)\), where \(\phi_i\) is a bending shape and \(q_i\) its contribution at time \(t\). Each member's bending is measured relative to its attached end. The bending coordinates are grouped as
+\begin{equation}
+ \mathbf q =
+ \begin{bmatrix}\mathbf q_b\trans&\mathbf q_1\trans&\mathbf q_2\trans\end{bmatrix}\trans,
+ \qquad N=N_b+N_1+N_2 ,
+\end{equation}
+\(\mathbf q_b\) and \(\mathbf q_j\) collect the main-beam and arm coordinates, respectively. The row vectors \(\mathbf B(x)\) and \(\mathbf C_j(s_j)\) give the bending shape functions evaluated at a point on the main beam and on arm \(j\), respectively. Coordinate \(x\) runs from the shaft to the free end at \(L\), and \(s_j\) runs outward from the hub along arm \(j\). For shaft rotation \(\theta\), the compatible displacement fields are
+\begin{align}
+ w_b(x,t)&=x\theta(t)+\mathbf B(x)\mathbf q(t),\\
+ \alpha_h(t)&=\theta(t)+\mathbf B'(a)\mathbf q(t),\\
+ v_j(s_j,t)&=s_j\alpha_h(t)+\mathbf C_j(s_j)\mathbf q(t).
+\end{align}
+An arm's outward axial direction is \(\eta_j\mathbf e_Y\), where \(\eta_1=+1\) and \(\eta_2=-1\), so positive local bending displacement is along \(-\eta_j\mathbf e_X\). The global arm displacement and its tip rotation are therefore
+\begin{align}
+ \mathbf u_j(s_j,t)&=w_b(a,t)\mathbf e_Y-\eta_j v_j(s_j,t)\mathbf e_X,
+ \label{eq:arm}\\
+ \alpha_j(t)&=v'_j(\ell_j,t),\\
+ v_{c,j}(t)&=v_j(\ell_j,t)+e_j\alpha_j(t).
+\end{align}
+The quantity \(v_{c,j}\) is the local transverse displacement of the tip-body centroid. Both arms move with the hub along their length. This motion adds kinetic energy while the arms keep their length.
+
+For a member of length \(d\), measure the distance \(u\) from its attached end. The starting shapes are those of a cantilever with a bare tip. The \(i\)th positive solution for \(\beta_i d\) in the first equation determines the \(i\)th shape \(\phi_i\) in the second.
+\begin{align}
+ 1+\cos(\beta_i d)\cosh(\beta_i d)&=0,\qquad
+ \sigma_i=\frac{\cosh(\beta_i d)+\cos(\beta_i d)}
+                {\sinh(\beta_i d)+\sin(\beta_i d)},\\
+ \phi_i(u;d)&=\cosh(\beta_i u)-\cos(\beta_i u)
+ -\sigma_i\bigl[\sinh(\beta_i u)-\sin(\beta_i u)\bigr].
+\end{align}
+The span \(d\) is \(L\) for the main beam and \(\ell_j\) for arm \(j\). The ratio \(\sigma_i\) fixes the relative coefficient of the two clamped-end solutions. Direct substitution and differentiation give the unloaded cantilever conditions
+\begin{equation}
+ \phi_i(0;d)=\phi_i'(0;d)=0,\qquad
+ \phi_i''(d;d)=\phi_i'''(d;d)=0 .
+\end{equation}
+The zero root values and slopes guarantee that the assembled kinematics satisfy
+\begin{equation}
+ w_b(0,t)=0,\quad w_b'(0,t)=\theta(t),\quad
+ \mathbf u_j(0,t)=w_b(a,t)\mathbf e_Y,\quad v_j'(0,t)=\alpha_h(t).
+\end{equation}
+These starting shapes describe members with bare tips. The model includes the forces and moments from the end masses and hub through the energy terms. To resolve the higher flange modes, the numerical arm basis replaces its last two unloaded functions with \((s_j/\ell_j)^2\) and \((s_j/\ell_j)^3\) when there is tip rotary inertia or a centroid offset. These functions satisfy the clamped-root conditions and permit independent tip curvature and shear. The main beam uses two analogous functions that start at the hub, allowing curvature and shear jumps there while preserving continuity of displacement and slope. Integration is split at the hub. The assembly solver in the project repository uses weighted QR factorization to recombine and rescale the shapes so the solver can distinguish them more reliably. The new combinations describe the same range of motion.
+
+\subsection{Energy and equations of motion}
+The two global translation components in Eq.~\eqref{eq:arm} are orthogonal. With constant \(\rho_k A_k\) and \(E_k I_k\) on each member, the energy expressions follow by applying the distributed beam and rigid-body energies:
+\begin{align}
+ 2T={}&\int_0^L\rho_b A_b\dot w_b^{\,2}\,\dd x
+       +m_h\dot w_b(a,t)^2+J_h\dot\alpha_h^{\,2} \notag\\
+ &+\sum_{j=1}^{2}\left\{
+   \int_0^{\ell_j}\rho_j A_j\left[\dot w_b(a,t)^2+\dot v_j^{\,2}\right]\dd s_j
+   +m_j\left[\dot w_b(a,t)^2+\dot v_{c,j}(t)^2\right]
+   +J_j\dot\alpha_j^{\,2}\right\},\\
+ 2V={}&\int_0^L E_b I_b(w_b'')^2\,\dd x
+       +\sum_{j=1}^{2}\int_0^{\ell_j}E_j I_j(v_j'')^2\,\dd s_j .
+\end{align}
+The shaft and hub rotations tilt the members as a whole. Only the bending terms contribute to their curvature.
+\begin{equation}
+ w_b''=\mathbf B''\mathbf q,\qquad v_j''=\mathbf C_j''\mathbf q.
+\end{equation}
+
+Define the extended coordinate \(\mathbf z=[\mathbf q\trans,\theta]\trans\). The following rows multiply \(\dot{\mathbf z}\) to give the main-beam transverse velocity, common hub translation, hub angular velocity, arm transverse velocity, arm-tip angular velocity, and centroid transverse velocity, respectively
+\begin{align}
+ \mathbf r_b(x)&=(\mathbf B(x),x),&
+ \mathbf r_h&=(\mathbf B(a),a),&
+ \mathbf r_\alpha&=(\mathbf B'(a),1),\\
+ \mathbf r_j(s_j)&=(s_j\mathbf B'(a)+\mathbf C_j(s_j),s_j),&
+ \mathbf r_{\alpha j}&=(\mathbf B'(a)+\mathbf C_j'(\ell_j),1),\\
+ \mathbf r_{c,j}&=\mathbf r_j(\ell_j)+e_j\mathbf r_{\alpha j}.
+\end{align}
+Let \(m_c=m_h+\sum_{j=1}^{2}(\rho_j A_j\ell_j+m_j)\) be the mass carried by the common hub translation. Expanding each squared velocity as
+\begin{equation}
+ (\mathbf r\dot{\mathbf z})^2
+ =\dot{\mathbf z}\trans\mathbf r\trans\mathbf r\dot{\mathbf z}
+\end{equation}
+gives the extended mass matrix \(\mathcal M\) and the elastic stiffness matrix, by the same energy-integral procedure:
+\begin{align}
+ \mathcal M={}&\int_0^L\rho_b A_b\mathbf r_b\trans\mathbf r_b\,\dd x
+     +m_c\mathbf r_h\trans\mathbf r_h
+     +J_h\mathbf r_\alpha\trans\mathbf r_\alpha\notag\\
+ &+\sum_{j=1}^{2}\left[
+     \int_0^{\ell_j}\rho_j A_j\mathbf r_j\trans\mathbf r_j\,\dd s_j
+     +m_j\mathbf r_{c,j}\trans\mathbf r_{c,j}
+     +J_j\mathbf r_{\alpha j}\trans\mathbf r_{\alpha j}\right]
+   =\begin{bmatrix}M&\mathbf g\\\mathbf g\trans&J_\theta\end{bmatrix},
+   \label{eq:mass}\\
+ K={}&\int_0^L E_b I_b(\mathbf B'')\trans\mathbf B''\,\dd x
+ +\sum_{j=1}^{2}\int_0^{\ell_j}E_j I_j(\mathbf C_j'')\trans\mathbf C_j''\,\dd s_j .
+ \label{eq:stiffness}
+\end{align}
+Here \(\mathbf r\) denotes any velocity row. The \(N\times N\) matrices \(M\) and \(K\) are symmetric, with units \(\mathrm{kg}\) and \(\mathrm{N/m}\), respectively. The vector \(\mathbf g\) has units \(\mathrm{kg\,m}\) and \(J_\theta\) has units \(\mathrm{kg\,m^2}\). The common translational and rotational velocity terms couple the elastic member coordinates through \(M\). With relative coordinates, the curvature terms contribute only to their respective stiffness blocks.
+
+The kinetic and strain energies are
+\begin{equation}
+ T=\tfrac12\dot{\mathbf q}\trans M\dot{\mathbf q}
+   +\dot{\mathbf q}\trans\mathbf g\dot\theta+\tfrac12 J_\theta\dot\theta^{\,2},
+ \qquad
+ V=\tfrac12\mathbf q\trans K\mathbf q .
+\end{equation}
+Take \(\mathcal L=T-V\) and vary \(\mathbf q\) while keeping the prescribed \(\theta(t)\) fixed. The Lagrange equation and discrete beam formulation give
+\begin{align}
+ \frac{\partial\mathcal L}{\partial\dot{\mathbf q}}
+     &=M\dot{\mathbf q}+\mathbf g\dot\theta,&
+ \frac{\partial\mathcal L}{\partial\mathbf q}&=-K\mathbf q,\\
+ \frac{\dd}{\dd t}\left(\frac{\partial\mathcal L}{\partial\dot{\mathbf q}}\right)
+     -\frac{\partial\mathcal L}{\partial\mathbf q}&=\mathbf 0
+ \quad\Longrightarrow\quad
+ M\ddot{\mathbf q}+K\mathbf q=-\mathbf g\ddot\theta.
+ \label{eq:eom}
+\end{align}
+The shaft drives elastic motion through angular acceleration. The driving term is \(\mathbf F(t)=-\mathbf g\ddot\theta(t)\). A constant shaft angle produces no elastic loading in this linearized model.
+
+\subsection{Natural frequencies and assembly modes}
+With the shaft held fixed, inserting the free-vibration trial solution \(\mathbf q(t)=\mathbf u_n^{\mathrm{mn}}\cos(\omega_n t)\) into Eq.~\eqref{eq:eom} gives the generalized eigenproblem and mass normalization:
+\begin{equation}
+ (K-\lambda_n M)\mathbf u_n^{\mathrm{mn}}=\mathbf 0,\qquad \lambda_n=\omega_n^2,\qquad
+ (\mathbf u_n^{\mathrm{mn}})\trans M\mathbf u_n^{\mathrm{mn}}=1,\qquad
+ f_n=\frac{\omega_n}{2\pi}.
+\end{equation}
+Here \(\lambda_n\) is the eigenvalue for assembly mode \(n\). The physical mode shapes, denoted by \(\boldsymbol\psi_{b,n}\) on the beam and \(\boldsymbol\psi_{j,n}\) on arm \(j\), are given by:
+\begin{align}
+ \boldsymbol\psi_{b,n}(x)&=\left[\mathbf B(x)\mathbf u_n^{\mathrm{mn}}\right]\mathbf e_Y,\\
+ \boldsymbol\psi_{j,n}(s_j)&=\left[\mathbf B(a)\mathbf u_n^{\mathrm{mn}}\right]\mathbf e_Y
+   -\eta_j\left[(s_j\mathbf B'(a)+\mathbf C_j(s_j))\mathbf u_n^{\mathrm{mn}}\right]\mathbf e_X .
+\end{align}
+These shapes show how the beam and both arms move together with the shaft held fixed.
+
+\subsection{Response to harmonic shaft rotation}
+For excitation frequency \(f\) and amplitude \(\Theta\), use the cosine excitation convention:
+\begin{equation}
+ \theta(t)=\Theta\cos(\omega t),\qquad \omega=2\pi f,\qquad
+ -\mathbf g\ddot\theta=\omega^2\Theta\mathbf g\cos(\omega t).
+\end{equation}
+Away from resonance, the model's steady bending response follows the drive frequency. The response takes the form \(\mathbf q_{\mathrm p}(t)=\widehat{\mathbf q}\cos(\omega t)\), where \(\widehat{\mathbf q}\) gives the signed amplitudes. Substitution into Eq.~\eqref{eq:eom} gives
+\begin{equation}
+ (K-\omega^2M)\widehat{\mathbf q}=\omega^2\Theta\mathbf g .
+\end{equation}
+Each assembly mode is scaled to unit modal mass. In these coordinates the modes are independent, so the driving force on each mode can be calculated separately.
+\begin{equation}
+ (\mathbf u_m^{\mathrm{mn}})\trans M\mathbf u_n^{\mathrm{mn}}=\delta_{mn},
+ \qquad
+ \mathbf q=U^{\mathrm{mn}}\boldsymbol{\zeta},
+ \qquad
+ \boldsymbol{\Gamma}=(U^{\mathrm{mn}})\trans\mathbf F .
+\end{equation}
+Here \(m\) and \(n\) index assembly modes, and the Kronecker delta \(\delta_{mn}\) equals one when \(m=n\) and zero otherwise. The columns of \(U^{\mathrm{mn}}\) are the mass-normalized eigenvectors. The vector \(\boldsymbol{\zeta}\) contains the modal coordinates, and \(\boldsymbol{\Gamma}\) contains the modal force components.
+
+Substitute the harmonic expansion
+\begin{equation}
+ \widehat{\mathbf q}=\sum_{n=1}^N\mathbf u_n^{\mathrm{mn}}\widehat{\zeta}_n,
+\end{equation}
+where \(\widehat{\zeta}_n\) is the signed modal amplitude. To find the response of mode \(m\), multiply the response equation on the left by \((\mathbf u_m^{\mathrm{mn}})\trans\) gives
+\begin{align}
+ (\omega_m^2-\omega^2)\widehat{\zeta}_m&=\omega^2\Theta\,(\mathbf u_m^{\mathrm{mn}})\trans\mathbf g ,\\
+ \widehat{\mathbf q}&=\omega^2\Theta\sum_{n=1}^{N}
+ \frac{\mathbf u_n^{\mathrm{mn}}((\mathbf u_n^{\mathrm{mn}})\trans\mathbf g)}{\omega_n^2-\omega^2}.
+\end{align}
+Shaft rotation does not excite a mode when its drive projection is zero. At the natural frequency of a mode that the shaft does excite, the undamped model predicts an unbounded response.
+
+\subsection{Numerical check and shaft-drive participation}
+The assembly calculation used 12 functions per member and CAD-based dimensions. As a separate check, the beam equation was solved directly on each span, with the end masses included and forces and moments balanced at the hub. In the symmetric Case B geometry, opposite local flange motions cancel the root moments at the hub, leaving the main beam stationary in that family of modes. Equal local flange motions retain the coupling to main-beam slope. All five frequencies from the enriched basis agreed with the direct solution to within \(0.00002~\mathrm{Hz}\)\footnote{The experimental setup is unlikely to measure frequency to this level of precision.} for nominal Case B. This agreement checks the calculation for the modeled assembly.
+
+The relative shaft-drive projection is about 0.940 for Mode 3, zero for Mode 4 by symmetry, and 0.0057 for Mode 5. The high-frequency pair can therefore exist in the eigenvalue solution while producing little measurable response to shaft rotation. The nominal separation of the two frequencies is about 0.0038 Hz. A one-percent change to the mass and inertia of one modeled tip body raises the separation to about 0.09 Hz and gives both modes weak shaft coupling. This numerical sensitivity makes the exact nominal split a poor basis for interpreting two closely spaced drive visits as separate measured resonances.
+
+\section{Methodology}
+\subsection{Geometry and phase-stepped acquisition}
+Table~\ref{tab:geometries} defines the three configurations. The hub station is measured from the shaft axis, and each flange span is measured from its connection to the near edge of its end mass. The reported experiments use all three cases. The A-to-B comparison changes the hub location with the arms held fixed. The B-to-C comparison changes arm length with the hub held fixed.
+
+\begin{table}[htbp]
+\caption{Test configurations with 5.3 g, 10 mm diameter masses on both flange tips.}
+\label{tab:geometries}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Case & Hub station \(a\) (mm) & Each flange span \(\ell\) (mm) \\
+\midrule
+A & 250 & 100 \\
+B & 100 & 100 \\
+C & 100 & 125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An SKR Pico controller drove the motor and triggered strobe flashes at specified phases of the commanded oscillation. An iPhone 17 mounted overhead viewed the beam, flanges, and rigid shaft ring. Together, the illuminated phase images and a stationary reference resolve the periodic deformation of the assembly. The firmware, phase-stepped capture, and shaft-ring tracking code came from Felt's stroboscope repository \cite{strobe}.
+
+The Case B sweep used 25 visits from 2.75 to 78.703 Hz in requested drive frequency. It used 12 phase steps per visit, a nominal phase dwell of 0.85 s, a requested flash width of 0.8 ms, and a camera resolution of 1920 by 1080 pixels. The requested peak shaft angles were \(0.1125^\circ\) for the low-frequency group, \(0.225^\circ\) for the middle group, and \(2.4^\circ\) for the high group. Actual motion was estimated from the shaft ring for each visit.
+
+Case A used the same camera resolution and 12 phase steps per visit. The low and middle bands used a $0.9^\circ$ peak command. The selected upper-band runs used a $0.45^\circ$ peak command and a fresh stationary reference at each target frequency.
+
+The Case C sweep used 25 visits from 2.420 to 54.220 Hz, with 12 phases per visit at 1920 by 1080 pixels. The requested flash width was 1.0 ms, the nominal phase dwell was 0.85 s, and the peak shaft command was $0.1125^\circ$ to limit tip motion near the enclosure walls.
+
+\subsection{Image calibration and displacement recovery}
+The stationary image locates the shaft center, locked hub, free beam end, and tip-mass centroids. The shaft-to-beam-end line establishes the main-beam axis. The known separation of the end-mass centroids, 210 mm for Cases A and B and 260 mm for Case C, calibrates the image scale under the overhead viewing approximation. Centerline profiles provide transverse displacements at member stations. Main-beam stations are referenced to the shaft and flange stations to the hub. Obstructions around the shaft ring, hub, and tip hardware leave gaps in the resolved portion of the centerlines.
+
+Let \(\mathbf r_i\) be the stationary vector from the shaft to station \(i\), and let \(\mathbf n_i\) be the transverse measurement direction. The shaft angle \(\theta_k\) at phase \(k\) is measured from the ring-spoke pattern. The first-order rigid-motion correction gives
+\begin{equation}
+ d_{ik}=d^{\mathrm{image}}_{ik}
+ -\mathbf n_i\cdot(\mathbf e_Z\times\mathbf r_i)\theta_k .
+\end{equation}
+This leaves elastic hub and arm motion in the comparison, consistent with the fixed-shaft eigenvectors of the theoretical model. A first-harmonic fit separates the offset and sinusoidal displacement components,
+\begin{equation}
+ d_{ik}=b_i+\operatorname{Re}(D_i e^{\mathrm{i}\phi_k})+\epsilon_{ik},
+\end{equation}
+where \(\phi_k\) is the acquisition phase, \(D_i\) is the complex displacement amplitude, and \(\epsilon_{ik}\) is the fit residual. Fitting the shaft series over the same phases gives the complex shaft amplitude \(\widehat\theta\). The displacement fit residual indicates scatter around the first harmonic from tracking variation and other motion.
+
+\subsection{Shape matching and frequency interpretation}
+The measurement vector \(\mathbf D\) contains the fitted displacements at the resolved stations. The model mode \(\boldsymbol\psi_n\) is sampled transversely at those same stations. The complex projection and modal assurance criterion (MAC) are
+\begin{equation}
+ c_n=\frac{\boldsymbol\psi_n^{H}\mathbf D}{\boldsymbol\psi_n^{H}\boldsymbol\psi_n},
+ \qquad
+ \operatorname{MAC}_n=
+ \frac{|\boldsymbol\psi_n^{H}\mathbf D|^2}
+ {(\boldsymbol\psi_n^{H}\boldsymbol\psi_n)(\mathbf D^{H}\mathbf D)} .
+ \label{eq:mac}
+\end{equation}
+The superscript \(H\) denotes conjugate transpose. MAC ranges from zero for orthogonal vectors to one for vectors related by a single complex scalar. For the plotted comparison, the measured response is rotated in phase by \(-\arg c_n\), and the theory is drawn at amplitude \(|c_n|\). The quadrature component represents motion 90 deg out of phase with the fitted modal component. The display retains the measured displacements in millimeters.
+
+The projected RMS displacement per radian is the complex quantity \(c_n\sqrt{\boldsymbol\psi_n^{H}\boldsymbol\psi_n/N_s}/\widehat\theta\), with \(N_s\) the number of resolved stations. Its magnitude and phase can be compared across visits with adequate measured shaft motion. Establishing a resonance requires visits that bracket a response feature. The shape comparison uses the highest MAC among tested visits within each designated band. The Case B bands are listed in Appendix~\ref{app:case-b}. Selected frequencies identify the drive settings for those visits.
+
+\section{Verification}
+\input{case-a}
+\input{case-b}
+\input{case-c}
+
+Across all three geometries, Modes 1 and 3 showed the most consistent shape agreement, while agreement for Modes 4 and 5 was weak near their predicted frequencies. The experimental setup likely contributed to the weaker results. At high frequencies, the stepper could lose position at larger drive commands, and the tight flange clearance in Case C limited the drive amplitude. Partial strobe illumination also obscured the shaft ring and beam in some frames, making small bending responses harder to recover.
+
+\section{Conclusions}
+The project demonstrates how structural dynamics derivations based on the course notes can be checked against measurements from real hardware. Stroboscopic measurements of the motor-driven assembly showed that several predicted bending patterns appeared under shaft rotation. The comparison also showed that a close shape match can occur away from the predicted natural frequency and that some modes are difficult to observe when shaft rotation excites them weakly.
+
+\clearpage
+\appendix
+\section{Case B Acquisition and Analysis Record}
+\label{app:case-b}
+The Case B sweep is stored under \texttt{Case B/data/sweep}. The stationary setup image appears in Fig.~\ref{fig:reference}. The camera landmarks, phase settings, and search intervals are recorded in \path{analysis-settings.json}. The per-mode CSV files retain visit-level response and fit metrics. The selected-visit summary is stored in \path{mode-comparison.csv}.
+
+\begin{table}[htbp]
+\caption{Search intervals applied to the Case B sweep.}
+\centering
+\begin{tabular}{@{}cc@{}}
+\toprule
+Mode & Drive-frequency interval (Hz) \\
+\midrule
+1 & 2.740--3.360 \\
+2 & 2.960--3.120 \\
+3 & 8.790--11.260 \\
+4 & 78.368--78.372 \\
+5 & 78.374--78.378 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Software}
+The project repository contains the assembly eigensolver in \path{scripts/theory/assembly_model.py}, the direct solution in \path{scripts/theory/check_loaded_modes.py}, and the phase-fit and shape-projection routines in \path{scripts/hardware_verification/plot_mode_shape.py}. The summary and displacement overlays are produced with \path{scripts/hardware_verification/plot_mode_comparison.py}. Firmware and wiring are documented in the stroboscope repository \cite{strobe}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.60\linewidth]{case-b-reference.png}
+\caption{Stationary overhead reference from the Case B sweep.}
+\label{fig:reference}
+\end{figure}
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{steel} Outokumpu, ``Outokumpu Core Range Datasheet,'' Table 7, Core 304/4301. URL: \url{https://otke-cdn.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf}.
+\bibitem{mcmaster} McMaster-Carr, ``Multipurpose 304 Stainless Steel Rod,'' 5 mm diam., Part No.~1272T35, online catalog. URL: \url{https://www.mcmaster.com/products/stainless-steel/specifications-met~en-standard/}.
+\bibitem{asa} Polymaker, ``PolyLite ASA Technical Data Sheet,'' Ver.~5.4. URL: \url{https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/abs-asa/polymaker-tm-asa}.
+\bibitem{strobe} Felt, J., ``vibrations-project,'' GitHub repository, rev.~\texttt{12f5c28}. URL: \url{https://github.com/Drafnic/vibrations-project}.
+\end{thebibliography}
+\end{document}
